@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output & raw drop folders inside dist/
+dist/
+dist-ssr/
+
+# Local & environment files
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini

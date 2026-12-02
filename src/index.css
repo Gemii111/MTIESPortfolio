@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --obsidian-void: #060908;
+    --obsidian-surface: #0c1210;
+    --glass-bg: rgba(12, 20, 17, 0.58);
+    --glass-bg-elevated: rgba(17, 29, 25, 0.74);
+    --emerald-deep: #064e3b;
+    --emerald-glow: #10b981;
+    --gold-sovereign: #d4af37;
+    --gold-champagne: #f3d37a;
+    --text-primary: #f2efe9;
+    --text-muted: #9ca8a2;
+  }
+
+  html {
+    background-color: var(--obsidian-void);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html[dir="rtl"] {
+    font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--obsidian-void);
+  }
+
+  /* Custom Gold/Emerald Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060908;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.25);
+    border-radius: 9999px;
+    border: 2px solid #060908;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(243, 211, 122, 0.45);
+  }
+}
+
+.font-display {
+  font-family: 'Syne', 'Cairo', sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', 'Cairo', serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Obsidian Emerald Gold Glass Surface */
+.obsidian-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 28, 24, 0.68) 0%,
+    rgba(9, 15, 13, 0.78) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 28px rgba(16, 185, 129, 0.03),
+    0 20px 50px -15px rgba(0, 0, 0, 0.75);
+}
+
+.obsidian-glass-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.obsidian-glass-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(243, 211, 122, 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(243, 211, 122, 0.22),
+    inset 0 0 36px rgba(16, 185, 129, 0.07),
+    0 24px 60px -12px rgba(0, 0, 0, 0.85),
+    0 0 30px -10px rgba(212, 175, 55, 0.16);
+}
+
+.obsidian-nav-glass {
+  background: rgba(8, 13, 11, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 40px rgba(0, 0, 0, 0.65);
+}
+
+/* Metallic Gold Text Gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f9e6a2 0%, #d4af37 48%, #f3d37a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Emerald to Gold Progress Bar */
+.progress-emerald-gold {
+  background: linear-gradient(90deg, #065f46 0%, #10b981 55%, #d4af37 92%, #f3d37a 100%);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+}
+
+.progress-amber-gold {
+  background: linear-gradient(90deg, #92400e 0%, #d97706 50%, #f3d37a 100%);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+}
+
+/* Ambient architectural grid */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle shimmer animation for sovereign gold borders */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+.ambient-orb {
+  animation: pulseGlow 10s ease-in-out infinite;
+}
