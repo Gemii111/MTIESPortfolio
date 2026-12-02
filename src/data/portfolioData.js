@@ -406,7 +406,81 @@ export const projects = [
       'Dahua ITC / IPRO / Axis / ARH',
       'EPPlus & PDFsharp',
     ],
-    images: [],
+    coverImage: '/projects/anpr/01_live_monitoring.png',
+    images: [
+      {
+        src: '/projects/anpr/01_live_monitoring.png',
+        group: 'المراقبة المباشرة Live',
+        caption: {
+          ar: '01 — المراقبة المباشرة ورصد اللوحات لحظياً داخل Milestone Smart Client',
+          en: '01 — Live Monitoring & Real-Time Plate Feed in Milestone Smart Client',
+        },
+      },
+      {
+        src: '/projects/anpr/02_live_speed_alerts.png',
+        group: 'المراقبة المباشرة Live',
+        caption: {
+          ar: '02 — المراقبة المباشرة مع تنبيهات تجاوز السرعة الفورية (SPEED)',
+          en: '02 — Live Plate Stream with Instant Speed Violation Alerts',
+        },
+      },
+      {
+        src: '/projects/anpr/03_live_gates_feed.png',
+        group: 'المراقبة المباشرة Live',
+        caption: {
+          ar: '03 — بث كاميرات الدخول والخروج للبوابات مع بيانات الماركة والموديل واللون',
+          en: '03 — Entry/Exit Gate Feeds with Vehicle Make, Model & Color',
+        },
+      },
+      {
+        src: '/projects/anpr/04_search_forensics.png',
+        group: 'البحث والمخالفات',
+        caption: {
+          ar: '04 — شاشة البحث المتقدم باللوحة والماركة واللون والكاميرا وتصدير PDF',
+          en: '04 — Forensic Search by Plate, Make, Color, Camera & PDF Export',
+        },
+      },
+      {
+        src: '/projects/anpr/05_event_intelligence.png',
+        group: 'البحث والمخالفات',
+        caption: {
+          ar: '05 — تفاصيل الحدث: صورة المركبة كاملة، لقطة اللوحة، وإطار السائق',
+          en: '05 — Event Intelligence Detail: Full Scene, Plate Crop & Driver Frame',
+        },
+      },
+      {
+        src: '/projects/anpr/06_speed_violations.png',
+        group: 'البحث والمخالفات',
+        caption: {
+          ar: '06 — سجلات مخالفات السرعة مع مقارنة السرعة المحددة وتصدير PDF',
+          en: '06 — Speed Violations Registry with Enforcement Details & PDF Export',
+        },
+      },
+      {
+        src: '/projects/anpr/07_wrong_way_violations.png',
+        group: 'البحث والمخالفات',
+        caption: {
+          ar: '07 — سجلات مخالفات السير عكس الاتجاه (WrongWay)',
+          en: '07 — Wrong-Way Direction Violations Registry',
+        },
+      },
+      {
+        src: '/projects/anpr/08_analytics_overview.png',
+        group: 'التحليلات والرسوم البيانية',
+        caption: {
+          ar: '08 — لوحة تحليلات ANPR: إجمالي المرور، دقة OCR، ومؤشرات المخالفات',
+          en: '08 — ANPR Analytics Dashboard: Traffic Totals, OCR Accuracy & Trends',
+        },
+      },
+      {
+        src: '/projects/anpr/09_analytics_distributions.png',
+        group: 'التحليلات والرسوم البيانية',
+        caption: {
+          ar: '09 — الرسوم البيانية لتوزيع أنواع وألوان وماركات المركبات والمنحنى الزمني',
+          en: '09 — Vehicle Type, Color, Make Distributions & Time-Series Charts',
+        },
+      },
+    ],
     scopeWorkedOn: [
       {
         label: {
