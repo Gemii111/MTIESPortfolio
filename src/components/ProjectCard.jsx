@@ -7,7 +7,12 @@ export function ProjectCard({ project, lang, t, onSelect }) {
   const isCompleted = project.completion >= 100;
   const visibleScope = project.scopeWorkedOn.slice(0, 4);
   const remainingScope = project.scopeWorkedOn.length - visibleScope.length;
-  const coverImage = project.images && project.images.length > 0 ? project.images[0] : null;
+  const coverSrc =
+    project.coverImage ||
+    (project.images && project.images.length > 0 ? project.images[0].src : null);
+  const coverAlt =
+    (project.images && project.images.length > 0 && project.images[0].caption?.[lang]) ||
+    project.title[lang];
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -50,11 +55,11 @@ export function ProjectCard({ project, lang, t, onSelect }) {
         </div>
 
         {/* Cover Screenshot Preview (when project has images) */}
-        {coverImage && (
+        {coverSrc && (
           <div className="relative rounded-xl overflow-hidden border border-[#D4AF37]/25 bg-[#050807] aspect-[16/9]">
             <img
-              src={coverImage.src}
-              alt={coverImage.caption?.[lang] || project.title[lang]}
+              src={coverSrc}
+              alt={coverAlt}
               className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050807]/75 via-transparent to-transparent" />
