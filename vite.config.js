@@ -7,4 +7,9 @@ export default defineConfig({
   build: {
     emptyOutDir: false,
   },
+  server: {
+    watch: {
+      ignored: ['**/dist/**'],
+    },
+  },
 });

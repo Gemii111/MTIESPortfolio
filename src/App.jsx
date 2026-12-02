@@ -10,13 +10,11 @@ import {
   Globe2,
   LayoutGrid,
   ListFilter,
-  Mail,
-  MessageSquare,
   Monitor,
   Search,
   Smartphone,
   Sparkles,
-  TrendingUp,
+  Users,
 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { ProjectCard } from './components/ProjectCard';
@@ -98,67 +96,81 @@ export default function App() {
     setSearchQuery('');
   };
 
+  // SVG Ring calculation for Average Completion KPI
+  const ringRadius = 19;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - stats.avgCompletion / 100);
+
   return (
-    <div className="min-h-screen relative overflow-hidden bg-[#060908] text-[#F2EFE9]">
-      {/* Atmospheric Obsidian / Emerald / Gold Background Orbs */}
-      <div className="pointer-events-none fixed inset-0 z-0 architectural-grid opacity-80" />
-      <div className="pointer-events-none fixed -top-40 -start-32 w-[540px] h-[540px] rounded-full bg-[#064E3B]/30 blur-[140px] ambient-orb z-0" />
-      <div className="pointer-events-none fixed top-1/3 -end-40 w-[480px] h-[480px] rounded-full bg-[#D4AF37]/12 blur-[150px] ambient-orb z-0" />
-      <div className="pointer-events-none fixed -bottom-48 start-1/3 w-[520px] h-[520px] rounded-full bg-[#10B981]/14 blur-[160px] z-0" />
+    <div className="min-h-screen relative bg-[#050807] text-[#F4F1EB]">
+      {/* Fixed Full-Site Background: MTI Building Exterior + Atmospheric Obsidian Glass Scrim */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <img
+          src={companyProfile.buildingImage}
+          alt=""
+          className="w-full h-full object-cover object-center opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050807]/62 via-[#050807]/46 to-[#050807]/76" />
+        <div className="absolute inset-0 architectural-grid opacity-35" />
+        <div className="absolute -top-40 -start-32 w-[540px] h-[540px] rounded-full bg-[#064E3B]/22 blur-[140px] ambient-orb" />
+        <div className="absolute top-1/3 -end-40 w-[480px] h-[480px] rounded-full bg-[#D4AF37]/10 blur-[150px] ambient-orb" />
+        <div className="absolute -bottom-48 start-1/3 w-[520px] h-[520px] rounded-full bg-[#10B981]/10 blur-[160px]" />
+      </div>
 
       <div className="relative z-10">
         <Navbar lang={lang} setLang={setLang} t={t} />
 
         {/* HERO SECTION */}
-        <section id="overview" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-16 sm:pb-14">
+        <section id="overview" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-10 sm:pb-14">
           <div className="obsidian-glass rounded-3xl p-7 sm:p-12 relative overflow-hidden">
-            {/* Subtle Masked MTI Blueprint Backdrop */}
+            {/* Subtle Masked MTI Blueprint Backdrop inside Hero */}
             <div className="pointer-events-none absolute inset-0 opacity-20">
               <img
                 src={companyProfile.heroImage}
                 alt=""
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060908] via-[#060908]/80 to-[#060908]/70" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050807] via-[#050807]/80 to-[#050807]/65" />
             </div>
-            <div className="pointer-events-none absolute top-0 end-0 w-80 h-80 bg-gradient-to-bl from-[#D4AF37]/15 via-[#10B981]/10 to-transparent blur-3xl" />
+            <div className="pointer-events-none absolute top-0 end-0 w-80 h-80 bg-gradient-to-bl from-[#D4AF37]/16 via-[#10B981]/10 to-transparent blur-3xl" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
               <div className="lg:col-span-8 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#060908]/80 border border-[#D4AF37]/35 text-[11px] font-mono-tech tracking-wider text-[#F3D37A]">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#050807]/85 border border-[#D4AF37]/35 text-[11px] font-mono-tech tracking-wider text-[#F3D37A]">
                   <Sparkles className="w-3.5 h-3.5 text-[#10B981]" />
                   <span>{t.hero.badge}</span>
                 </div>
 
                 <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.18]">
-                  <span className="text-[#F2EFE9]">{t.hero.titleStart} </span>
+                  <span className="text-[#F4F1EB]">{t.hero.titleStart} </span>
                   <span className="text-gold-gradient">{t.hero.titleGold}</span>
                 </h1>
 
-                <p className="text-base sm:text-lg text-[#C4CCC8] leading-relaxed">
+                <p className="text-base sm:text-lg text-[#CED6D2] leading-relaxed max-w-2xl">
                   {t.hero.subtitle}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
                     href="#projects"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#064E3B] via-[#0B6E52] to-[#064E3B] text-[#F2EFE9] border border-[#D4AF37]/55 hover:border-[#F3D37A] shadow-[0_0_30px_rgba(16,185,129,0.25)] transition-all"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#064E3B] via-[#0B6E52] to-[#064E3B] text-[#F4F1EB] border border-[#D4AF37]/55 hover:border-[#F3D37A] shadow-[0_0_30px_rgba(16,185,129,0.28)] transition-all"
                   >
                     <span>{t.hero.exploreBtn}</span>
                     <ArrowDownRight className="w-4 h-4 text-[#F3D37A]" />
                   </a>
                   <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium bg-[#060908]/80 border border-white/15 text-[#F2EFE9] hover:border-[#D4AF37]/50 hover:text-[#F3D37A] transition-all"
+                    href="#team"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium bg-[#050807]/80 border border-white/15 text-[#F4F1EB] hover:border-[#D4AF37]/55 hover:text-[#F3D37A] transition-all"
                   >
-                    <span>{t.hero.contactBtn}</span>
+                    <Users className="w-4 h-4 text-[#10B981]" />
+                    <span>{t.hero.teamBtn}</span>
                   </a>
                 </div>
               </div>
 
-              {/* Official MTI Brand Emblem & Architectural Card */}
+              {/* Official MTI Brand Emblem Card */}
               <div className="lg:col-span-4 flex flex-col items-center">
-                <div className="rounded-2xl overflow-hidden border border-[#D4AF37]/35 bg-[#060908]/85 p-3 shadow-[0_20px_50px_rgba(0,0,0,0.7)] w-full max-w-[300px] space-y-3">
+                <div className="rounded-2xl overflow-hidden border border-[#D4AF37]/40 bg-[#050807]/88 p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] w-full max-w-[300px] space-y-3">
                   <div className="relative rounded-xl overflow-hidden aspect-square border border-white/10">
                     <img
                       src={companyProfile.emblem}
@@ -166,7 +178,7 @@ export default function App() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="text-center pb-1">
+                  <div className="text-center pb-0.5">
                     <div className="font-mono-tech text-[11px] tracking-widest text-[#F3D37A]">
                       {companyProfile.tagline[lang]}
                     </div>
@@ -177,44 +189,76 @@ export default function App() {
 
             {/* Live KPI Telemetry Strip */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 pt-8 border-t border-[#D4AF37]/20 relative z-10">
-              <div className="rounded-2xl p-4 bg-[#060908]/65 border border-white/10">
-                <div className="flex items-center justify-between text-xs text-[#9CA8A2]">
-                  <span>{t.stats.totalProjects}</span>
-                  <FolderKanban className="w-4 h-4 text-[#D4AF37]" />
+              <div className="rounded-2xl p-4 sm:p-5 bg-[#050807]/70 border border-white/10 flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-xs text-[#B0BAB5]">{t.stats.totalProjects}</div>
+                  <div className="mt-1.5 font-mono-tech text-2xl sm:text-3xl font-bold text-[#F4F1EB]">
+                    {stats.total}
+                  </div>
                 </div>
-                <div className="mt-2 font-mono-tech text-2xl sm:text-3xl font-bold text-[#F2EFE9]">
-                  {stats.total}
-                </div>
-              </div>
-
-              <div className="rounded-2xl p-4 bg-[#060908]/65 border border-[#10B981]/25">
-                <div className="flex items-center justify-between text-xs text-[#9CA8A2]">
-                  <span>{t.stats.delivered}</span>
-                  <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
-                </div>
-                <div className="mt-2 font-mono-tech text-2xl sm:text-3xl font-bold text-[#34D399]">
-                  {stats.delivered}
+                <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-[#D4AF37]/25 flex items-center justify-center shrink-0">
+                  <FolderKanban className="w-5 h-5 text-[#D4AF37]" />
                 </div>
               </div>
 
-              <div className="rounded-2xl p-4 bg-[#060908]/65 border border-[#D4AF37]/25">
-                <div className="flex items-center justify-between text-xs text-[#9CA8A2]">
-                  <span>{t.stats.inProgress}</span>
-                  <Clock3 className="w-4 h-4 text-[#F59E0B]" />
+              <div className="rounded-2xl p-4 sm:p-5 bg-[#050807]/70 border border-[#10B981]/30 flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-xs text-[#B0BAB5]">{t.stats.delivered}</div>
+                  <div className="mt-1.5 font-mono-tech text-2xl sm:text-3xl font-bold text-[#34D399]">
+                    {stats.delivered}
+                  </div>
                 </div>
-                <div className="mt-2 font-mono-tech text-2xl sm:text-3xl font-bold text-[#F3D37A]">
-                  {stats.inProgress}
+                <div className="w-11 h-11 rounded-xl bg-[#064E3B]/45 border border-[#10B981]/35 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-5 h-5 text-[#34D399]" />
                 </div>
               </div>
 
-              <div className="rounded-2xl p-4 bg-[#060908]/65 border border-white/10">
-                <div className="flex items-center justify-between text-xs text-[#9CA8A2]">
-                  <span>{t.stats.avgCompletion}</span>
-                  <TrendingUp className="w-4 h-4 text-[#10B981]" />
+              <div className="rounded-2xl p-4 sm:p-5 bg-[#050807]/70 border border-[#D4AF37]/30 flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-xs text-[#B0BAB5]">{t.stats.inProgress}</div>
+                  <div className="mt-1.5 font-mono-tech text-2xl sm:text-3xl font-bold text-[#F3D37A]">
+                    {stats.inProgress}
+                  </div>
                 </div>
-                <div className="mt-2 font-mono-tech text-2xl sm:text-3xl font-bold text-gold-gradient">
-                  {stats.avgCompletion}%
+                <div className="w-11 h-11 rounded-xl bg-[#78350F]/35 border border-[#D4AF37]/35 flex items-center justify-center shrink-0">
+                  <Clock3 className="w-5 h-5 text-[#F59E0B]" />
                 </div>
+              </div>
+
+              <div className="rounded-2xl p-4 sm:p-5 bg-[#050807]/70 border border-white/10 flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-xs text-[#B0BAB5]">{t.stats.avgCompletion}</div>
+                  <div className="mt-1.5 font-mono-tech text-2xl sm:text-3xl font-bold text-gold-gradient">
+                    {stats.avgCompletion}%
+                  </div>
+                </div>
+                <svg className="w-12 h-12 -rotate-90 shrink-0" viewBox="0 0 48 48">
+                  <circle
+                    cx="24"
+                    cy="24"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.1)"
+                    strokeWidth="4"
+                  />
+                  <circle
+                    cx="24"
+                    cy="24"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="url(#kpiGoldEmerald)"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    strokeDasharray={ringCircumference}
+                    strokeDashoffset={ringOffset}
+                  />
+                  <defs>
+                    <linearGradient id="kpiGoldEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#10B981" />
+                      <stop offset="100%" stopColor="#F3D37A" />
+                    </linearGradient>
+                  </defs>
+                </svg>
               </div>
             </div>
           </div>
@@ -225,10 +269,10 @@ export default function App() {
           {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="font-mono-tech text-xs tracking-widest uppercase text-[#10B981]">
+              <span className="font-mono-tech text-xs tracking-widest uppercase text-[#34D399]">
                 {t.filters.sectionLabel}
               </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F2EFE9] mt-1">
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F4F1EB] mt-1">
                 {t.filters.sectionTitle}
               </h2>
             </div>
@@ -241,7 +285,7 @@ export default function App() {
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                   viewMode === 'grid'
                     ? 'bg-[#064E3B] text-[#F3D37A] border border-[#D4AF37]/40'
-                    : 'text-[#9CA8A2] hover:text-white'
+                    : 'text-[#B0BAB5] hover:text-white'
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
@@ -253,7 +297,7 @@ export default function App() {
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                   viewMode === 'table'
                     ? 'bg-[#064E3B] text-[#F3D37A] border border-[#D4AF37]/40'
-                    : 'text-[#9CA8A2] hover:text-white'
+                    : 'text-[#B0BAB5] hover:text-white'
                 }`}
               >
                 <ListFilter className="w-3.5 h-3.5" />
@@ -274,8 +318,8 @@ export default function App() {
                     onClick={() => setStatusFilter(tab.id)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer border ${
                       statusFilter === tab.id
-                        ? 'bg-gradient-to-r from-[#064E3B] to-[#0B6E52] text-[#F3D37A] border-[#D4AF37]/50 shadow-[0_0_20px_rgba(16,185,129,0.2)]'
-                        : 'bg-[#060908]/60 text-[#9CA8A2] border-white/10 hover:border-[#D4AF37]/30 hover:text-[#F2EFE9]'
+                        ? 'bg-gradient-to-r from-[#064E3B] to-[#0B6E52] text-[#F3D37A] border-[#D4AF37]/50 shadow-[0_0_20px_rgba(16,185,129,0.22)]'
+                        : 'bg-[#050807]/65 text-[#B0BAB5] border-white/10 hover:border-[#D4AF37]/30 hover:text-[#F4F1EB]'
                     }`}
                   >
                     {tab.label}
@@ -285,7 +329,7 @@ export default function App() {
 
               {/* Search Input */}
               <div className="relative w-full lg:w-80">
-                <Search className="w-4 h-4 text-[#9CA8A2] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#B0BAB5] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" />
                 <input
                   id="project-search"
                   name="projectSearch"
@@ -293,13 +337,13 @@ export default function App() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t.filters.searchPlaceholder}
-                  className="w-full ps-10 pe-4 py-2.5 rounded-xl text-sm bg-[#060908]/80 border border-white/12 text-[#F2EFE9] placeholder:text-[#9CA8A2]/70 focus:outline-none focus:border-[#D4AF37]/60 transition-colors"
+                  className="w-full ps-10 pe-4 py-2.5 rounded-xl text-sm bg-[#050807]/80 border border-white/15 text-[#F4F1EB] placeholder:text-[#B0BAB5]/70 focus:outline-none focus:border-[#D4AF37]/60 transition-colors"
                 />
               </div>
             </div>
 
             {/* Category Pills + Count */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/8">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
               <div className="flex flex-wrap gap-1.5">
                 {categories.map((cat) => (
                   <button
@@ -308,8 +352,8 @@ export default function App() {
                     onClick={() => setCategoryFilter(cat.id)}
                     className={`px-3 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
                       categoryFilter === cat.id
-                        ? 'bg-[#D4AF37]/20 text-[#F3D37A] border border-[#D4AF37]/40'
-                        : 'text-[#9CA8A2] hover:text-[#F2EFE9] bg-white/[0.03] border border-white/8'
+                        ? 'bg-[#D4AF37]/20 text-[#F3D37A] border border-[#D4AF37]/45'
+                        : 'text-[#B0BAB5] hover:text-[#F4F1EB] bg-white/[0.04] border border-white/10'
                     }`}
                   >
                     {cat.label}
@@ -317,7 +361,7 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="font-mono-tech text-xs text-[#9CA8A2]">
+              <div className="font-mono-tech text-xs text-[#B0BAB5]">
                 {t.filters.showing}{' '}
                 <span className="text-[#F3D37A] font-semibold">{filteredProjects.length}</span>{' '}
                 {t.filters.of} {projects.length} {t.filters.projectsWord}
@@ -328,10 +372,10 @@ export default function App() {
           {/* Projects Display */}
           {filteredProjects.length === 0 ? (
             <div className="obsidian-glass rounded-2xl p-12 text-center space-y-3">
-              <p className="font-display text-lg font-bold text-[#F2EFE9]">
+              <p className="font-display text-lg font-bold text-[#F4F1EB]">
                 {t.filters.emptyTitle}
               </p>
-              <p className="text-sm text-[#9CA8A2]">{t.filters.emptyDesc}</p>
+              <p className="text-sm text-[#B0BAB5]">{t.filters.emptyDesc}</p>
               <button
                 type="button"
                 onClick={resetFilters}
@@ -362,16 +406,16 @@ export default function App() {
           )}
         </section>
 
-        {/* ENGINEERING CAPABILITIES SECTION */}
+        {/* SERVICES & TECH STACK SECTION */}
         <section id="capabilities" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
           <div className="max-w-3xl">
-            <span className="font-mono-tech text-xs tracking-widest uppercase text-[#10B981]">
+            <span className="font-mono-tech text-xs tracking-widest uppercase text-[#34D399]">
               {t.capabilities.label}
             </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F2EFE9] mt-1">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F4F1EB] mt-1">
               {t.capabilities.title}
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#9CA8A2] leading-relaxed">
+            <p className="mt-2 text-sm sm:text-base text-[#B0BAB5] leading-relaxed">
               {t.capabilities.subtitle}
             </p>
           </div>
@@ -395,31 +439,18 @@ export default function App() {
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-xs px-2.5 py-1 rounded-lg bg-[#060908]/80 border border-[#D4AF37]/30 text-[#F3D37A]">
+                      <span className="font-mono-tech text-xs px-2.5 py-1 rounded-lg bg-[#050807]/85 border border-[#D4AF37]/30 text-[#F3D37A]">
                         {cap.code}
                       </span>
-                      <div className="w-9 h-9 rounded-xl bg-[#064E3B]/40 border border-[#10B981]/30 flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-xl bg-[#064E3B]/45 border border-[#10B981]/35 flex items-center justify-center">
                         <CapIcon className="w-4 h-4 text-[#34D399]" />
                       </div>
                     </div>
-                    <h3 className="font-display text-lg font-bold text-[#F2EFE9]">
+                    <h3 className="font-display text-lg font-bold text-[#F4F1EB]">
                       {cap.title}
                     </h3>
-                    <p className="text-sm text-[#9CA8A2] leading-relaxed">{cap.desc}</p>
+                    <p className="text-sm text-[#B0BAB5] leading-relaxed">{cap.desc}</p>
                   </div>
-
-                  {cap.tags && (
-                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/8">
-                      {cap.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="font-mono-tech text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-[#E5E2DC]/85 border border-white/10"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
               );
             })}
@@ -439,7 +470,7 @@ export default function App() {
                 {t.capabilities.techGroups.map((group) => (
                   <div
                     key={group.name}
-                    className="rounded-2xl p-4 bg-[#060908]/65 border border-white/10 space-y-3"
+                    className="rounded-2xl p-4 bg-[#050807]/70 border border-white/10 space-y-3"
                   >
                     <div className="text-xs font-semibold text-[#34D399]">
                       {group.name}
@@ -448,7 +479,7 @@ export default function App() {
                       {group.items.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono-tech text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.04] text-[#F2EFE9]/90 border border-[#D4AF37]/20"
+                          className="font-mono-tech text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.05] text-[#F4F1EB]/90 border border-[#D4AF37]/20"
                         >
                           {tech}
                         </span>
@@ -462,15 +493,15 @@ export default function App() {
         </section>
 
         {/* TEAM SECTION */}
-        <section id="team" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+        <section id="team" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 space-y-8">
           <div className="max-w-3xl">
-            <span className="font-mono-tech text-xs tracking-widest uppercase text-[#10B981]">
+            <span className="font-mono-tech text-xs tracking-widest uppercase text-[#34D399]">
               {t.team.label}
             </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F2EFE9] mt-1">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F4F1EB] mt-1">
               {t.team.title}
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#9CA8A2] leading-relaxed">
+            <p className="mt-2 text-sm sm:text-base text-[#B0BAB5] leading-relaxed">
               {t.team.subtitle}
             </p>
           </div>
@@ -484,11 +515,11 @@ export default function App() {
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3.5">
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#0B2920] to-[#060908] border border-[#D4AF37]/45 flex items-center justify-center font-display font-bold text-base text-[#F3D37A] shrink-0 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#0B2920] to-[#050807] border border-[#D4AF37]/45 flex items-center justify-center font-display font-bold text-base text-[#F3D37A] shrink-0 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
                         {member.initials[lang]}
                       </div>
                       <div>
-                        <h3 className="font-display text-lg sm:text-xl font-bold text-[#F2EFE9]">
+                        <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F1EB]">
                           {member.name[lang]}
                         </h3>
                         <p className="text-xs sm:text-sm font-medium text-[#34D399]">
@@ -497,25 +528,25 @@ export default function App() {
                       </div>
                     </div>
 
-                    <span className="font-mono-tech text-[11px] px-2.5 py-1 rounded-full bg-[#060908]/80 border border-[#D4AF37]/30 text-[#F3D37A] whitespace-nowrap shrink-0">
+                    <span className="font-mono-tech text-[11px] px-2.5 py-1 rounded-full bg-[#050807]/85 border border-[#D4AF37]/30 text-[#F3D37A] whitespace-nowrap shrink-0">
                       {member.experience[lang]}
                     </span>
                   </div>
 
-                  <p className="text-sm text-[#9CA8A2] leading-relaxed">
+                  <p className="text-sm text-[#B0BAB5] leading-relaxed">
                     {member.bio[lang]}
                   </p>
                 </div>
 
                 <div className="pt-4 border-t border-white/10 space-y-2">
-                  <div className="text-[11px] font-semibold text-[#F3D37A]/90">
+                  <div className="text-[11px] font-semibold text-[#F3D37A]/95">
                     {t.team.skillsLabel}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {member.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="font-mono-tech text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.04] text-[#F2EFE9]/90 border border-white/10"
+                        className="font-mono-tech text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.05] text-[#F4F1EB]/90 border border-white/10"
                       >
                         {skill}
                       </span>
@@ -527,71 +558,9 @@ export default function App() {
           </div>
         </section>
 
-        {/* CONTACT / CTA SECTION WITH MTI HQ BUILDING */}
-        <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
-          <div className="obsidian-glass rounded-3xl overflow-hidden border border-[#D4AF37]/30 grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-[#060908]">
-              <img
-                src={companyProfile.buildingImage}
-                alt={companyProfile.brandName}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060908]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 start-4 end-4 flex items-center gap-3">
-                <img
-                  src={companyProfile.logo}
-                  alt={companyProfile.brandName}
-                  className="w-10 h-10 rounded-xl border border-[#D4AF37]/45 object-cover"
-                />
-                <div className="text-xs">
-                  <div className="font-display font-bold text-[#F2EFE9]">
-                    {companyProfile.brandName}
-                  </div>
-                  <div className="font-mono-tech text-[10px] text-[#F3D37A]">
-                    {companyProfile.tagline[lang]}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between gap-6">
-              <div className="space-y-3">
-                <span className="font-mono-tech text-xs tracking-widest uppercase text-[#D4AF37]">
-                  {t.contact.label}
-                </span>
-                <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F2EFE9]">
-                  {t.contact.title}
-                </h2>
-                <p className="text-sm sm:text-base text-[#9CA8A2] leading-relaxed">
-                  {t.contact.desc}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${companyProfile.email}`}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#064E3B] to-[#0B6E52] text-[#F2EFE9] border border-[#D4AF37]/50 hover:border-[#F3D37A] transition-all"
-                >
-                  <Mail className="w-4 h-4 text-[#F3D37A]" />
-                  <span>{t.contact.emailBtn}</span>
-                </a>
-                <a
-                  href={companyProfile.whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-[#060908]/80 border border-white/15 text-[#F2EFE9] hover:border-[#10B981] hover:text-[#34D399] transition-all"
-                >
-                  <MessageSquare className="w-4 h-4 text-[#10B981]" />
-                  <span>{t.contact.whatsappBtn}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* FOOTER */}
-        <footer className="border-t border-[#D4AF37]/15 bg-[#060908]/80 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9CA8A2]">
+        <footer className="border-t border-[#D4AF37]/20 bg-[#050807]/85 backdrop-blur-xl">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#B0BAB5]">
             <div className="flex items-center gap-2.5">
               <img
                 src={companyProfile.logo}
@@ -603,7 +572,7 @@ export default function App() {
               </span>
             </div>
             <div className="flex items-center gap-3 font-mono-tech">
-              <span className="text-[#10B981]">{t.footer.department}</span>
+              <span className="text-[#34D399]">{t.footer.department}</span>
             </div>
           </div>
         </footer>

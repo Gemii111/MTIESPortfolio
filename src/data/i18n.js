@@ -5,8 +5,6 @@ export const translations = {
       projects: 'Projects',
       capabilities: 'Services & Tech',
       team: 'Team',
-      contact: 'Contact',
-      cta: 'Contact Us',
     },
     hero: {
       badge: 'MTI ENGINEERING SOLUTIONS • SOFTWARE DEPARTMENT',
@@ -14,8 +12,8 @@ export const translations = {
       titleGold: 'Built by Our Team.',
       subtitle:
         'An overview of the software projects developed by the Software Department at MTI Engineering Solutions — including completion progress, delivery status, architecture modules, and technologies used.',
-      exploreBtn: 'View Projects',
-      contactBtn: 'Get in Touch',
+      exploreBtn: 'Explore Projects',
+      teamBtn: 'Meet the Team',
     },
     stats: {
       totalProjects: 'Total Projects',
@@ -167,8 +165,6 @@ export const translations = {
       projects: 'المشاريع',
       capabilities: 'الخدمات والتقنيات',
       team: 'فريق العمل',
-      contact: 'تواصل معنا',
-      cta: 'تواصل معنا',
     },
     hero: {
       badge: 'MTI ENGINEERING SOLUTIONS • قسم البرمجيات',
@@ -177,7 +173,7 @@ export const translations = {
       subtitle:
         'نستعرض هنا المشاريع والأنظمة التي قام بتطويرها قسم البرمجيات في شركة MTI Engineering Solutions، مع توضيح نسبة الإنجاز في كل مشروع، حالة التسليم، والوحدات والتقنيات المستخدمة.',
       exploreBtn: 'استعراض المشاريع',
-      contactBtn: 'تواصل معنا',
+      teamBtn: 'فريق العمل',
     },
     stats: {
       totalProjects: 'عدد المشاريع',
