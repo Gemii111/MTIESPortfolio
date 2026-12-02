@@ -38,7 +38,7 @@ export const teamMembers = [
     },
     bio: {
       en: 'Software & Application Support Engineer with 4+ years of experience in enterprise system integration, troubleshooting, and database-driven applications—contributing to major infrastructure projects including the Suez Canal Tunnels automated toll and ticketing system.',
-      ar: 'مهندس برمجيات ودعم تطبيقات بخبرة أكتر من 4 سنوات في دعم وتكامل الأنظمة المؤسسية وقواعد البيانات وإدارة السيرفرات، مع مشاركة أساسية في مشاريع البنية التحتية ومنها منظومة تحصيل رسوم وتذاكر أنفاق قناة السويس وتكامل أنظمة المراقبة والتحكم في الدخول.',
+      ar: 'مهندس برمجيات ودعم تطبيقات بخبرة تتجاوز 4 سنوات في دعم وتكامل الأنظمة المؤسسية وقواعد البيانات وإدارة الخوادم، مع مساهمة أساسية في مشاريع البنية التحتية ومنها منظومة تحصيل رسوم وتذاكر أنفاق قناة السويس وتكامل أنظمة المراقبة والتحكم في الدخول.',
     },
     skills: [
       'C# / .NET / WPF',
@@ -66,7 +66,7 @@ export const teamMembers = [
     },
     bio: {
       en: 'Software & Application Support Engineer with 4+ years of experience maintaining 99.9% uptime and 90% SLA resolution while building .NET/WPF desktop apps, Flutter mobile apps, Python/FastAPI backends, and production computer-vision pipelines (YOLOv8, InsightFace, ONNX).',
-      ar: 'مهندس برمجيات ودعم تطبيقات بخبرة أكتر من 4 سنوات في تطوير ودعم تطبيقات الشركات بمعدل استقرار 99.9% والتزام SLA بنسبة 90%، وبناء تطبيقات .NET/WPF وموبايل Flutter وخدمات Python/FastAPI وأنظمة الرؤية الحاسوبية بـ YOLOv8 و InsightFace و ONNX.',
+      ar: 'مهندس برمجيات ودعم تطبيقات بخبرة تتجاوز 4 سنوات في تطوير ودعم تطبيقات الشركات بمعدل استقرار 99.9% والتزام SLA بنسبة 90%، وتطوير تطبيقات .NET/WPF وموبايل Flutter وخدمات Python/FastAPI وأنظمة الرؤية الحاسوبية بـ YOLOv8 و InsightFace و ONNX.',
     },
     skills: [
       '.NET / WPF / C#',
@@ -150,7 +150,7 @@ export const projects = [
     completion: 60,
     handoverDate: {
       en: 'In Development • 60% Completed (Not Delivered Yet)',
-      ar: 'قيد التنفيذ • مكتمل 60% (لسا متسلمش)',
+      ar: 'قيد التنفيذ • مكتمل بنسبة 60%',
     },
     summary: {
       en: 'Distributed enterprise-grade Video Management System engineered on .NET 9, WebRTC SFU, in-process MPEG-TS archiving, SQL/Gateway failover clustering, YOLOv5 ANPR, and an extensible WPF Plugin SDK.',
@@ -357,7 +357,7 @@ export const projects = [
         'مُجمّع MPEG-TS مكتوب بالكامل بـ C# (ArrayPool<byte>) لتسجيل مقاطع .ts بدون تشغيل ffmpeg.exe منفصل لكل كاميرا',
         'نظام High Availability & Failover كامل بين السيرفرات مع Virtual Cluster IP ومزامنة قواعد البيانات والتسجيلات الناقصة',
         'اكتشاف تلقائي للسيرفرات على الشبكة بدون كتابة IPs عن طريق UDP Broadcast (45321) و mDNS',
-        'مزامنة التوقيت (Clock Drift Compensation) عشان عرض اللايف والرجوع بالتسجيلات بين الكاميرات يشتغل بدقة',
+        'مزامنة التوقيت (Clock Drift Compensation) لضمان دقة العرض المباشر والرجوع إلى التسجيلات بين الكاميرات',
       ],
     },
     ports: [
@@ -385,7 +385,7 @@ export const projects = [
     completion: 100,
     handoverDate: {
       en: 'Delivered • Production Deployed Across 3 Sites',
-      ar: 'اتسلم بالكامل • شغال فعلياً في 3 جهات',
+      ar: 'تم التسليم بالكامل • يعمل في 3 جهات',
     },
     deployments: {
       en: ['Military Entity', 'Security Agency', 'Exhibition Grounds'],
@@ -393,7 +393,7 @@ export const projects = [
     },
     summary: {
       en: 'Production-grade ANPR/LPR platform built as a Milestone XProtect MIP plugin. Captures plate events from Dahua ITC, IPRO/Panasonic, Axis, and ARH cameras, streams them live into Smart Client via .NET 8 SignalR, stores searchable history in MongoDB + disk index, and triggers real-time watchlist, speeding, and wrong-direction alarms.',
-      ar: 'منظومة ANPR/LPR كاملة مبنية كـ Plugin رسمي داخل Milestone XProtect Smart Client. بتسحب قراءات اللوحات من كاميرات Dahua و IPRO و Axis و ARH وتعرضها لحظياً عبر SignalR، مع أرشفة ذكية في MongoDB والهارد، وتنبيهات لحظية للقوائم السوداء ومخالفات السرعة والسير العكسي ونوع ولون العربية.',
+      ar: 'منظومة ANPR/LPR متكاملة مبنية كإضافة رسمية داخل Milestone XProtect Smart Client. تستقبل قراءات اللوحات من كاميرات Dahua و IPRO و Axis و ARH وتعرضها لحظياً عبر SignalR، مع أرشفة منظمة في MongoDB والقرص الصلب، وتنبيهات فورية للقوائم السوداء ومخالفات السرعة والسير العكسي ونوع ولون المركبة.',
     },
     platforms: ['Milestone Smart Client (WPF)', '.NET 8 SignalR Hub', 'Windows Camera Services', 'MongoDB + Disk Store'],
     techStack: [
@@ -451,7 +451,7 @@ export const projects = [
       {
         label: {
           en: 'Production Deployment & Handover — Deployed & Delivered at Military Entity, Security Agency, and Exhibition Grounds',
-          ar: 'التشغيل والتسليم الفعلي — اتنفذ واتسلم بنجاح في الكيان العسكري، جهاز الأمن، وأرض المعارض',
+          ar: 'التشغيل والتسليم الفعلي — تم التنفيذ والتسليم بنجاح في الكيان العسكري، جهاز الأمن، وأرض المعارض',
         },
         done: true,
         progress: 100,
@@ -497,11 +497,11 @@ export const projects = [
     completion: 70,
     handoverDate: {
       en: 'Overall ERP 70% • MTIES Mobile v1.0.0+15 (~94%) • 108/108 Tests Passing',
-      ar: 'اكتمال المنظومة 70% • تطبيق الموبايل MTIES مكتمل ~94% (لسا متسلمش بالكامل)',
+      ar: 'اكتمال المنظومة 70% • تطبيق الموبايل MTIES مكتمل ~94% (قيد الاستكمال)',
     },
     summary: {
       en: 'Full-stack enterprise ERP & smart field operations ecosystem uniting a .NET 8 Clean Architecture API (46 controllers, 135+ RBAC permissions), Next.js 14 executive web portal, and the MTIES Flutter mobile app (v1.0.0+15, 140 Dart files across 26 modules) featuring Offline-First batch sync, biometric vault login, 4-tab approvals center, custody tracking, and MTI Intelligence 2.0 AI.',
-      ar: 'منظومة ERP متكاملة بتجمع بين سيرفر .NET 8 (46 Controller و +135 صلاحية)، بوابة ويب Next.js 14، وتطبيق الموبايل MTIES بـ Flutter (إصدار 1.0.0+15 — 140 ملف Dart و 26 موديول بنسة اكتمال ~94%). التطبيق شغال Offline-First بمزامنة ذكية للحضور والتقارير والمصروفات، وفيه تسجيل دخول بالبصمة و WhatsApp OTP، مركز اعتمادات بـ 4 تبويبات، متابعة المخازن وعهد أجهزة الفحص، ومساعد ذكاء اصطناعي ميداني.',
+      ar: 'منظومة ERP متكاملة تجمع بين خادم .NET 8 (46 Controller و +135 صلاحية)، بوابة ويب Next.js 14، وتطبيق الموبايل MTIES بـ Flutter (إصدار 1.0.0+15 — 140 ملف Dart و 26 وحدة بنسبة اكتمال ~94%). يدعم التطبيق العمل دون اتصال بالإنترنت (Offline-First) مع مزامنة ذكية للحضور والتقارير والمصروفات، وتسجيل الدخول بالبصمة و WhatsApp OTP، ومركز اعتمادات من 4 تبويبات، ومتابعة المخازن وعهد أجهزة الفحص، ومساعد ذكاء اصطناعي ميداني.',
     },
     platforms: ['MTIES Flutter Mobile (v1.0.0+15)', 'Next.js 14 Web App', '.NET 8 REST API + SignalR', 'Docker / Nginx'],
     techStack: [
@@ -579,7 +579,7 @@ export const projects = [
       {
         label: {
           en: '.NET 8 Clean Architecture Backend — 46 REST Controllers, 135+ RBAC Permissions, ResourceScopeEngine & WhatsApp 2FA OTP',
-          ar: 'الـ Backend بـ .NET 8 Clean Architecture — 46 Controller، أكتر من 135 صلاحية RBAC، عزل النطاق، وتأكيد WhatsApp OTP',
+          ar: 'الخادم الخلفي بـ .NET 8 Clean Architecture — 46 Controller، أكثر من 135 صلاحية RBAC، عزل النطاق، وتأكيد WhatsApp OTP',
         },
         done: true,
         progress: 90,
@@ -642,9 +642,9 @@ export const projects = [
         'Verified automated backend test suite: 108 / 108 passing xUnit tests covering RBAC, ResourceScopeEngine, biometrics, OTP fallback & AI',
       ],
       ar: [
-        'تطبيق الموبايل MTIES (مكتمل ~94%): 140 ملف Dart في 26 موديول بـ BLoC/Cubit، مع خزنة بصمة دائمة وقفل تلقائي للتطبيق و WhatsApp OTP',
-        'العمل بدون إنترنت (Offline-First + Idempotency): حفظ البصمات والتقارير والمصروفات محلياً بتوقيت حدوثها ورفعها للسيرفر بدون تكرار',
-        'تحديثات لحظية كاملة عبر SignalR (Keep-Alive 15s): شات مباشر ورسائل صوتية، إشعارات FCM، واعتمادات فورية من 4 تبويبات موحدة',
+        'تطبيق الموبايل MTIES (مكتمل ~94%): 140 ملف Dart في 26 وحدة بـ BLoC/Cubit، مع خزنة بصمة دائمة وقفل تلقائي للتطبيق و WhatsApp OTP',
+        'العمل دون إنترنت (Offline-First + Idempotency): حفظ البصمات والتقارير والمصروفات محلياً بتوقيت حدوثها ورفعها للخادم دون تكرار',
+        'تحديثات لحظية كاملة عبر SignalR (Keep-Alive 15s): محادثات فورية ورسائل صوتية، إشعارات FCM، واعتمادات فورية من 4 تبويبات موحدة',
         'المساعد الهندسي الذكي MTI Intelligence 2.0: تشخيص أعطال الكاميرات والـ NVR والشبكات بالصور والملفات عبر Gemini/OpenAI/Claude/Ollama',
         'تغطية اختبارات تلقائية للـ Backend: نجاح 108 من 108 اختبار xUnit للأمان وعزل البيانات والبصمة وتكامل الذكاء الاصطناعي',
       ],
@@ -673,11 +673,11 @@ export const projects = [
     completion: 100,
     handoverDate: {
       en: '100% Completed • Delivered',
-      ar: 'مكتمل 100% • اتسلم',
+      ar: 'مكتمل 100% • تم التسليم',
     },
     summary: {
       en: 'Windows building and gate security platform uniting live Genetec video, ARH license-plate reading, barriers, and sliding gates on one operator desk with real-time Honeywell EBI control via SignalR and MongoDB configuration.',
-      ar: 'نظام أمن للمباني والبوابات بيجمع بث الكاميرات على Genetec، قراءة لوحات السيارات ARH، والتحكم في الحواجز والبوابات المنزلقة عبر Honeywell EBI من شاشة مشغل واحدة. الإعداد بيتسجل مرة واحدة في MongoDB وكل محطة بتشتغل على البوابات المخصصة لها.',
+      ar: 'نظام أمن للمباني والبوابات يجمع بث الكاميرات على Genetec، وقراءة لوحات المركبات ARH، والتحكم في الحواجز والبوابات المنزلقة عبر Honeywell EBI من شاشة مشغل واحدة. يتم حفظ الإعدادات مرة واحدة في MongoDB وتعمل كل محطة على البوابات المخصصة لها.',
     },
     platforms: ['Genetec Security Center Plugins (WPF)', 'ASP.NET Web API', '.NET 8 SignalR Hub', 'Windows Services'],
     techStack: [
@@ -758,11 +758,11 @@ export const projects = [
         'Centralized MongoDB configuration entered once via KianSetup and consumed across all operator workstations and APIs',
       ],
       ar: [
-        'شاشة تشغيل موحدة داخل Genetec بتجمع بث الكاميرات وقراءة لوحات السيارات ARH وفتح/غلق الحواجز والبوابات في لحظة',
-        'تخصيص مرن لكل جهاز تشغيل: لو متحدد له بوابة واحدة بتفتح مباشرة، ولو أكتر من بوابة بيظهر له قائمة اختيار سريعة',
-        'توليد تلقائي لكروت الأجهزة من قاعدة البيانات في شاشة البوابة الثالثة (كل حاجز أو بوابة منزلقة متعرفة بتظهر بكارت تحكم مستقل)',
+        'شاشة تشغيل موحدة داخل Genetec تجمع بث الكاميرات وقراءة لوحات المركبات ARH وفتح وغلق الحواجز والبوابات فوراً',
+        'تخصيص مرن لكل جهاز تشغيل: عند تخصيص بوابة واحدة تُفتح مباشرة، وعند تخصيص عدة بوابات تظهر قائمة اختيار سريعة',
+        'إنشاء تلقائي لبطاقات الأجهزة من قاعدة البيانات في شاشة البوابة الثالثة (تظهر كل بوابة أو حاجز معرف ببطاقة تحكم مستقلة)',
         'ربط لحظي ثنائي الاتجاه عبر SignalR (/hub/mti) بين شاشات المشغل وخدمة Honeywell EBI لعرض حالة الحاجز فورياً',
-        'إعداد مركزي في MongoDB عبر KianSetup بيتعمل مرة واحدة وكل أجهزة التشغيل بتسحبه تلقائياً',
+        'إعداد مركزي في MongoDB عبر KianSetup يتم إدخاله مرة واحدة وتستهلكه جميع أجهزة التشغيل تلقائياً',
       ],
     },
     ports: [
@@ -789,11 +789,11 @@ export const projects = [
     completion: 90,
     handoverDate: {
       en: '90% Completed • Core AI, VMS & Web/Desktop Ready (Genetec SDK Pending)',
-      ar: 'مكتمل 90% • لسا متسلمش (متبقي ربط Genetec SDK الميداني)',
+      ar: 'مكتمل 90% • قيد التنفيذ (يتبقى ربط Genetec SDK الميداني)',
     },
     summary: {
       en: 'Enterprise AI Video Forensics & Cross-Camera Re-ID Tracking platform running 100% locally (On-Premises / Air-Gapped) via ONNX Runtime (YOLOv8n + UltraFace), in-memory vector similarity search, SHA-256/HMAC forensic cases, -5s VMS archive playback, and deep integrations with DeepGuard VMS, Milestone XProtect, ONVIF/i-PRO Edge Relay, and Genetec.',
-      ar: 'منصة ذكاء اصطناعي للتحقيق الجنائي وتتبع الأشخاص والمركبات عبر الكاميرات (Cross-Camera Re-ID). بتحلل الفيديو محلياً بالكامل بدون إنترنت بـ ONNX Runtime (YOLOv8n + UltraFace)، مع بحث بالصفات أو الصورة أو اللغة الطبيعية بالعربي، وإدارة قضايا موثقة بـ SHA-256 و HMAC، وتشغيل أرشيف الكاميرات قبل الحدث بـ 5 ثوانٍ مع تكامل DeepGuard VMS و Milestone XProtect و ONVIF/Edge Relay.',
+      ar: 'منصة ذكاء اصطناعي للتحقيق الجنائي وتتبع الأشخاص والمركبات عبر الكاميرات (Cross-Camera Re-ID). تعمل على تحليل الفيديو محلياً بالكامل دون الحاجة للإنترنت عبر ONNX Runtime (YOLOv8n + UltraFace)، مع بحث بالصفات أو الصورة أو اللغة الطبيعية العربية، وإدارة قضايا موثقة بـ SHA-256 و HMAC، وتشغيل أرشيف الكاميرات قبل الحدث بـ 5 ثوانٍ مع تكامل DeepGuard VMS و Milestone XProtect و ONVIF/Edge Relay.',
     },
     platforms: ['WPF Desktop & VMS Plugins', 'React 18 Web Portal', '.NET 8 AI Server', 'Edge Relay (SQLite)'],
     techStack: [
@@ -934,7 +934,7 @@ export const projects = [
     completion: 90,
     handoverDate: {
       en: '90% Completed • Core System Live (Enterprise Modernization In Progress)',
-      ar: 'مكتمل 90% • لسا متسلمش بالكامل (جاري استكمال باقي التطوير)',
+      ar: 'مكتمل 90% • قيد الاستكمال (جاري إنهاء التطوير المتبقي)',
     },
     deployments: {
       en: ['Suez Canal Tunnels'],
@@ -942,7 +942,7 @@ export const projects = [
     },
     summary: {
       en: 'Desktop toll-collection and tunnel management platform (AnfaAdminstration & Lane Client) engineered on .NET 8 Windows + WPF with SQL Server (EF6 EDMX), native WPF reporting (PDFsharp / ClosedXML), SqlTableDependency real-time alerts, Milestone XProtect camera integration, and ARH LPR / UHF RFID subscriptions.',
-      ar: 'نظام متكامل لإدارة وتحصيل رسوم أنفاق قناة السويس (تطبيق الإدارة AnfaAdminstration + تطبيق الحارات والمحصلين Client) مبني على .NET 8 WPF و SQL Server. بيشمل متابعة الحارات لحظياً، استلام النقدية ومطابقة الورديات، اشتراكات UHF و RFID، القوائم البيضاء والسوداء، كاميرات ARH و Milestone، وأكتر من 20 تقرير مالي وإداري بـ PDF و Excel.',
+      ar: 'نظام متكامل لإدارة وتحصيل رسوم أنفاق قناة السويس (تطبيق الإدارة AnfaAdminstration + تطبيق الحارات والمحصلين Client) مبني على .NET 8 WPF و SQL Server. يشمل متابعة الحارات لحظياً، استلام النقدية ومطابقة الورديات، اشتراكات UHF و RFID، القوائم البيضاء والسوداء، كاميرات ARH و Milestone، وأكثر من 20 تقريراً مالياً وإدارياً بصيغ PDF و Excel.',
     },
     platforms: ['Admin Desktop (WPF .NET 8)', 'Lane Collector Client', 'SQL Server (EF6)', 'Milestone XProtect'],
     techStack: [
@@ -1053,7 +1053,7 @@ export const projects = [
       {
         label: {
           en: 'Native WPF Report Engine (20+ Reports) — WpfModernReportViewer (RTL) with PDFsharp, ClosedXML Excel & PNG Export',
-          ar: 'محرك التقارير WPF الأصلي (أكتر من 20 تقرير) — معاينة عربية RTL وتصدير مباشر PDF و Excel و PNG بدون RDLC',
+          ar: 'محرك التقارير WPF الأصلي (أكثر من 20 تقريراً) — معاينة عربية RTL وتصدير مباشر إلى PDF و Excel و PNG بدون RDLC',
         },
         done: true,
         progress: 95,

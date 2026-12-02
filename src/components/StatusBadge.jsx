@@ -5,21 +5,21 @@ export function StatusBadge({ status, lang }) {
   const configs = {
     delivered: {
       icon: CheckCircle2,
-      label: lang === 'ar' ? 'اتسلم' : 'Delivered',
+      label: lang === 'ar' ? 'تم التسليم' : 'Delivered',
       classes:
         'bg-[#064E3B]/55 text-[#34D399] border-[#10B981]/40 shadow-[0_0_16px_rgba(16,185,129,0.18)]',
       dot: 'bg-[#10B981]',
     },
     'in-progress': {
       icon: Clock3,
-      label: lang === 'ar' ? 'لسا متسلمش' : 'In Progress',
+      label: lang === 'ar' ? 'قيد التنفيذ' : 'In Progress',
       classes:
         'bg-[#78350F]/40 text-[#F3D37A] border-[#D4AF37]/45 shadow-[0_0_16px_rgba(212,175,55,0.16)]',
       dot: 'bg-[#F59E0B] animate-pulse',
     },
     maintenance: {
       icon: ShieldCheck,
-      label: lang === 'ar' ? 'اتسلم • صيانة' : 'Live & Support',
+      label: lang === 'ar' ? 'مُسلّم • صيانة' : 'Live & Support',
       classes:
         'bg-[#0F3D3E]/55 text-[#5EEAD4] border-[#2DD4BF]/35 shadow-[0_0_16px_rgba(45,212,191,0.14)]',
       dot: 'bg-[#2DD4BF]',
