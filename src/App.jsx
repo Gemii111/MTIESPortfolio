@@ -12,6 +12,7 @@ import {
   ListFilter,
   Monitor,
   Search,
+  ServerCog,
   Smartphone,
   Sparkles,
   Users,
@@ -456,6 +457,47 @@ export default function App() {
             })}
           </div>
 
+          {/* System Administration, High Availability & Field Support */}
+          {t.capabilities.sysAdminItems && (
+            <div className="obsidian-glass rounded-3xl p-6 sm:p-8 space-y-5 border border-[#10B981]/30">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2.5">
+                  <ServerCog className="w-5 h-5 text-[#10B981]" />
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F3D37A]">
+                    {t.capabilities.sysAdminTitle}
+                  </h3>
+                </div>
+                <p className="text-sm text-[#B0BAB5] leading-relaxed max-w-4xl">
+                  {t.capabilities.sysAdminSubtitle}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {t.capabilities.sysAdminItems.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-2xl p-5 bg-[#050807]/70 border border-white/10 hover:border-[#D4AF37]/40 transition-colors space-y-2.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono-tech text-[11px] px-2.5 py-1 rounded-full bg-[#064E3B]/45 border border-[#10B981]/35 text-[#34D399]">
+                        {item.site}
+                      </span>
+                      <span className="font-mono-tech text-[11px] text-[#D4AF37]">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <h4 className="font-display text-base sm:text-lg font-bold text-[#F4F1EB]">
+                      {item.title}
+                    </h4>
+                    <p className="text-sm text-[#B0BAB5] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Core Technologies Matrix */}
           {t.capabilities.techGroups && (
             <div className="obsidian-glass rounded-3xl p-6 sm:p-8 space-y-5 border border-[#D4AF37]/25">
@@ -466,7 +508,7 @@ export default function App() {
                 </h3>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                 {t.capabilities.techGroups.map((group) => (
                   <div
                     key={group.name}

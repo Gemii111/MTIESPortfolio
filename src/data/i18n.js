@@ -138,6 +138,35 @@ export const translations = {
           name: 'Data, AI & DevOps',
           items: ['SQL Server (EF Core / Dapper)', 'MongoDB & SQLite', 'Redis & Backblaze S3', 'ONNX Runtime / YOLO', 'Gemini / OpenAI / Claude / Ollama', 'Docker, Nginx & Firebase'],
         },
+        {
+          name: 'System Admin & Infrastructure',
+          items: ['Windows Server & Active Directory', 'HA & Failover Clustering', 'VMware vSphere & IIS', 'Software KVM (In-House)', 'Enterprise SLA Support', 'Network & Server Recovery'],
+        },
+      ],
+      sysAdminTitle: 'System Administration, High Availability & Field Support',
+      sysAdminSubtitle:
+        'Beyond software development, our department provides on-site and remote System Administration, High Availability infrastructure, and custom operational tools across strategic sites:',
+      sysAdminItems: [
+        {
+          site: 'Security Agency',
+          title: 'Servers & Domain Administration',
+          desc: 'Managing production Windows Servers, Active Directory domains, group policies, and secure infrastructure uptime.',
+        },
+        {
+          site: 'Al-Rimaya & Military Entity',
+          title: 'High Availability & Clustering',
+          desc: 'Designing and maintaining High Availability (HA) and Failover Clustering architectures for mission-critical continuity.',
+        },
+        {
+          site: 'Suez Canal Tunnels',
+          title: 'Servers & High Availability Troubleshooting',
+          desc: 'Resolving server bottlenecks, database sync, and High Availability faults across tunnel lanes and control rooms.',
+        },
+        {
+          site: 'Command & Staff Project',
+          title: 'In-House Software KVM (Multi-Screen Single-Mouse)',
+          desc: 'Custom software KVM application developed in-house to control multiple operator screens seamlessly with a single mouse.',
+        },
       ],
     },
     team: {
@@ -297,6 +326,35 @@ export const translations = {
         {
           name: 'قواعد البيانات والذكاء الاصطناعي والتشغيل',
           items: ['SQL Server (EF Core / Dapper)', 'MongoDB & SQLite', 'Redis & Backblaze S3', 'ONNX Runtime / YOLO', 'Gemini / OpenAI / Claude / Ollama', 'Docker, Nginx & Firebase'],
+        },
+        {
+          name: 'إدارة الأنظمة والبنية التحتية',
+          items: ['Windows Server & Active Directory', 'HA & Failover Clustering', 'VMware vSphere & IIS', 'تطبيق KVM (تطوير القسم)', 'دعم الأنظمة والـ SLA', 'استمرارية التشغيل والشبكات'],
+        },
+      ],
+      sysAdminTitle: 'إدارة الأنظمة والخوادم والدعم الميداني (System Administration & HA)',
+      sysAdminSubtitle:
+        'إلى جانب تطوير البرمجيات، يقدم القسم خدمات الدعم الفني وإدارة الأنظمة (System Admin) وبناء حلول التوافر العالي في المواقع والمشاريع الاستراتيجية:',
+      sysAdminItems: [
+        {
+          site: 'جهاز الأمن',
+          title: 'إدارة الخوادم والنطاقات (Servers & Domain)',
+          desc: 'إدارة وتأمين خوادم الإنتاج والـ Active Directory / Domain والصلاحيات وضمان استقرار التشغيل.',
+        },
+        {
+          site: 'مشروع الرماية والكيان العسكري',
+          title: 'التوافر العالي والتجميع (High Availability & Cluster)',
+          desc: 'تصميم وتشغيل أنظمة التوافر العالي والـ Failover Clustering لمنع توقف الأنظمة الحرجة وضمان استمرارية الخدمة.',
+        },
+        {
+          site: 'مشروع أنفاق قناة السويس',
+          title: 'دعم الخوادم ومعالجة أعطال التوافر العالي',
+          desc: 'تشخيص ومعالجة أعطال الخوادم وقواعد البيانات وأنظمة الـ High Availability لضمان استقرار العمل في الحارات وغرف التحكم.',
+        },
+        {
+          site: 'مشروع القادة والأركان',
+          title: 'تطبيق KVM للتحكم في الشاشات بماوس واحد (من برمجتنا)',
+          desc: 'تطوير تطبيق KVM برمجي خاص بالقسم يتيح التحكم في عدة شاشات وأجهزة من خلال ماوس واحد بسلاسة ودقة عالية.',
         },
       ],
     },
