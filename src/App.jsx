@@ -502,11 +502,13 @@ export default function App() {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {t.capabilities.sysAdminItems.map((item, idx) => (
                   <div
                     key={idx}
-                    className="rounded-2xl p-5 bg-[#040706]/70 border border-white/10 hover:border-[#D4AF37]/40 transition-colors flex flex-col justify-between gap-4"
+                    className={`rounded-2xl p-5 bg-[#040706]/70 border border-white/10 hover:border-[#D4AF37]/40 transition-colors flex flex-col justify-between gap-4 ${
+                      idx === 0 ? 'md:col-span-2 border-[#10B981]/30' : ''
+                    }`}
                   >
                     <div className="space-y-2">
                       <div className="flex items-start gap-2.5">

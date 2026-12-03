@@ -1192,4 +1192,159 @@ export const projects = [
     ],
     liveUrl: '',
   },
+  {
+    id: 'mti-mouse-enterprise',
+    code: 'PRJ-07',
+    title: {
+      en: 'MTI Mouse Enterprise — Multi-PC Software KVM',
+      ar: 'منظومة MTI Mouse Enterprise — نظام KVM برمجي للتحكم في عدة شاشات بماوس واحد',
+    },
+    clientSector: {
+      en: 'Zero-Lag Software KVM, Encrypted LAN Input & Workstation Control',
+      ar: 'التحكم المركزي في عدة أجهزة وشاشات عبر الشبكة المحلية بماوس واحد',
+    },
+    categories: ['desktop', 'enterprise'],
+    deliveryStatus: 'delivered',
+    completion: 100,
+    handoverDate: {
+      en: '100% Completed • Deployed at Command & Staff Project',
+      ar: 'مكتمل 100% • تم التسليم والتشغيل في مشروع القادة والأركان',
+    },
+    deployments: {
+      en: ['Command & Staff Project'],
+      ar: ['مشروع القادة والأركان'],
+    },
+    summary: {
+      en: 'Zero-lag Windows software KVM built on .NET 9 Native AOT, Avalonia 12 Fluent UI, Win32 Raw Input & low-level hooks, and ECDH + AES-256-GCM encrypted P2P networking. Lets operators control multiple PCs and monitors seamlessly with one mouse and keyboard—even on headless clients and UAC/lock screens—with clipboard and 1 MB chunked file sharing.',
+      ar: 'برنامج KVM برمجي عالي الأداء لنظام ويندوز يتيح التحكم الكامل في عدة أجهزة كمبيوتر وشاشات باستخدام ماوس واحد وكيبورد واحدة دون أي تأخير (أقل من 3ms على الشبكة المحلية) ودون الحاجة لخوادم سحابية. مبني بتقنيات .NET 9 Native AOT و Avalonia 12 وتشفير ECDH + AES-256-GCM مع دعم الأجهزة بدون ماوس فعلي وشاشات صلاحيات UAC وقفل النظام ونقل الحافظة والملفات.',
+    },
+    platforms: ['Windows 10/11 Desktop (.NET 9 Native AOT)', 'Avalonia 12 Fluent UI', 'LocalSystem Service + Helper', 'Single-File Setup'],
+    techStack: [
+      '.NET 9 Native AOT',
+      'C# / Win32 Raw Input & Hooks',
+      'Avalonia 12 Fluent (EN/AR RTL)',
+      'ECDH + ECDSA P-256',
+      'AES-256-GCM + DPAPI',
+      'TCP 24800 / UDP 24801',
+      'GDI32 Virtual Cursor',
+      'Named Pipes v3 (UAC)',
+      'xUnit',
+    ],
+    coverImage: '/projects/mouse/mockups/mockup-hero-workstation.jpg',
+    images: [
+      {
+        src: '/projects/mouse/mockups/mockup-hero-workstation.jpg',
+        group: 'Workstation & Overview',
+        caption: {
+          ar: 'تصور بيئة العمل متعددة الشاشات — التحكم في عدة أجهزة بماوس واحد',
+          en: 'Multi-Monitor Workstation Concept — Single Mouse & Keyboard Control',
+        },
+      },
+      {
+        src: '/projects/mouse/mockups/mockup-overview.png',
+        group: 'Workstation & Overview',
+        caption: {
+          ar: 'نظرة شاملة على واجهة وتخطيط الشاشات في MTI Mouse Enterprise',
+          en: 'MTI Mouse Enterprise Overview & Screen Layout Canvas',
+        },
+      },
+      {
+        src: '/projects/mouse/mockups/mockup-bilingual-ui.png',
+        group: 'UI & Localization',
+        caption: {
+          ar: 'واجهة ثنائية اللغة (عربي RTL / إنجليزي LTR) مع الوضع الليلي والنهاري',
+          en: 'Native Bilingual UI (Arabic RTL / English LTR) with Light & Dark Themes',
+        },
+      },
+      {
+        src: '/projects/mouse/mockups/mockup-security-network.png',
+        group: 'Security & Installer',
+        caption: {
+          ar: 'الأمان الشبكي والاكتشاف التلقائي وتشفير ECDH + AES-256-GCM',
+          en: 'Zero-Trust Peer Networking, UDP Auto-Discovery & ECDSA P-256 Pairing',
+        },
+      },
+      {
+        src: '/projects/mouse/mockups/mockup-enterprise-installer.png',
+        group: 'Security & Installer',
+        caption: {
+          ar: 'المثبّت الاحترافي MTI-Mouse-Setup.exe وخدمة الخلفية وحماية الانتقال',
+          en: 'Custom Enterprise Installer (MTI-Mouse-Setup.exe), 24/7 Service & Crossing Guards',
+        },
+      },
+    ],
+    scopeWorkedOn: [
+      {
+        label: {
+          en: 'RoboMouse.Core — Raw Input (WM_INPUT), WH_MOUSE_LL / WH_KEYBOARD_LL Hooks, VirtualDesktop, CrossingGuard & Protocol v6',
+          ar: 'RoboMouse.Core — محرك الإدخال الخام WM_INPUT والخطافات، تخطيط الشاشات الافتراضي، وحماية الانتقال CrossingGuard',
+        },
+        done: true,
+        progress: 100,
+      },
+      {
+        label: {
+          en: 'RoboMouse.App — Avalonia 12 Fluent UI (Native AOT), Drag-and-Drop ScreenLayoutControl & Bilingual EN/AR RTL Localization',
+          ar: 'RoboMouse.App — واجهة Avalonia 12 بلغة عربية RTL وإنجليزية LTR مع لوحة ترتيب الشاشات بالسحب والإفلات',
+        },
+        done: true,
+        progress: 100,
+      },
+      {
+        label: {
+          en: 'Headless VirtualCursorOverlay & Server ConfigSync — Win32 GDI32 Click-Through Cursor + Central Policy Sync',
+          ar: 'مؤشر افتراضي للأجهزة بدون ماوس (GDI32 VirtualCursorOverlay) ومزامنة مركزية لتخطيط الشاشات من الخادم',
+        },
+        done: true,
+        progress: 100,
+      },
+      {
+        label: {
+          en: 'Zero-Trust Crypto & UAC Isolation — ECDSA P-256 (DPAPI), Ephemeral ECDH, AES-256-GCM & LocalSystem Service + Helper',
+          ar: 'التشفير وعزل صلاحيات UAC — مصادقة ECDSA P-256 وتشفير AES-256-GCM وخدمة MTIMouseService للشاشات المحمية',
+        },
+        done: true,
+        progress: 100,
+      },
+      {
+        label: {
+          en: 'Clipboard, Chunked File Transfer & Power Sync — VirtualFileDataObject (1 MB Chunks), LockWithHost & Wake-on-LAN',
+          ar: 'مشاركة الحافظة والملفات ومزامنة الطاقة — نقل النصوص والصور والملفات (1 MB) وقفل الأجهزة معاً و Wake-on-LAN',
+        },
+        done: true,
+        progress: 100,
+      },
+      {
+        label: {
+          en: 'Custom Enterprise Installer & Headless QA — Single-File MTI-Mouse-Setup.exe, Firewall Rules & xUnit + UiPreview Suites',
+          ar: 'المثبّت المستقل MTI-Mouse-Setup.exe واختبارات xUnit وتوليد لقطات الواجهة آلياً',
+        },
+        done: true,
+        progress: 100,
+      },
+    ],
+    highlights: {
+      en: [
+        'Sub-3 ms LAN latency using Win32 WM_INPUT raw hardware counts, low-level hooks, and scan-code key injection',
+        'Headless GDI32 VirtualCursorOverlay renders a crisp cursor on mouse-less client PCs without breaking numpad keys',
+        'Mutual ECDSA P-256 identity keys (Windows DPAPI), ephemeral ECDH forward secrecy, and per-frame AES-256-GCM encryption',
+        'Hardened Session-0 LocalSystem Windows Service + restricted Helper enabling seamless input inside UAC & Windows lock screens',
+        'Direct virtual clipboard & Explorer file transfer (1 MB chunks) plus server-driven ConfigSyncMessage screen layout sync',
+      ],
+      ar: [
+        'استجابة فورية بأقل من 3ms على الشبكة المحلية باستخدام Win32 Raw Input والخطافات وحقن أزرار Scan Code مع الحفاظ على لغة الجهاز',
+        'مؤشر افتراضي بـ GDI32 للأجهزة التابعة التي لا يتصل بها ماوس فعلي دون تعطيل لوحة الأرقام',
+        'أمان وتشفير كامل: مفاتيح هوية ECDSA P-256 محمية بـ DPAPI وتبادل مفاتيح ECDH وتشفير AES-256-GCM لكل حزمة بيانات',
+        'عزل صلاحيات UAC وشاشات القفل عبر خدمة MTIMouseService بصلاحيات LocalSystem والتحقق الأمني CallerPolicy',
+        'مشاركة الحافظة والملفات مباشرة عبر الشبكة (أجزاء 1 MB) ومزامنة مركزية لترتيب الشاشات مع Wake-on-LAN',
+      ],
+    },
+    ports: [
+      { service: 'P2P Encrypted Transport', port: 'TCP 24800', role: { en: 'ECDH + AES-256-GCM input & file transfer', ar: 'نقل الإدخال والحافظة والملفات المشفر' } },
+      { service: 'Signed LAN Discovery', port: 'UDP 24801', role: { en: 'Automatic peer discovery & pairing', ar: 'اكتشاف الأجهزة تلقائياً على الشبكة' } },
+      { service: 'MTIMouseService', port: 'Named Pipe v3', role: { en: 'Session-0 service to Winlogon/UAC desktop', ar: 'التحكم داخل شاشات UAC وقفل ويندوز' } },
+      { service: 'MTI-Mouse-Setup.exe', port: 'Native AOT', role: { en: 'Single-file enterprise installer & firewall', ar: 'مثبت موحد وإعداد تلقائي للخدمة والفايروول' } },
+    ],
+    liveUrl: '',
+  },
 ];

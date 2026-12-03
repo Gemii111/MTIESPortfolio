@@ -140,7 +140,7 @@ export const translations = {
         },
         {
           name: 'System Admin & Infrastructure',
-          items: ['24/7 Site Support', 'Windows Server & AD', 'HA & Failover Clustering', 'Active Guard & Visitor VMS', 'VMware vSphere & IIS', 'Software KVM (In-House)'],
+          items: ['24/7 Site Support', 'Windows Server & AD', 'HA & Failover Clustering', 'Active Guard & Visitor VMS', 'VMware vSphere & IIS', 'Enterprise SLA Support'],
         },
       ],
       sysAdminBadge: '24/7 Support Across All Sites',
@@ -172,11 +172,6 @@ export const translations = {
           title: 'Active Guard & Visitor Management System (VMS)',
           desc: 'Full deployment and operational integration of Active Guard and Visitor Management System (VMS) at the Capital Office, plus Active Guard at the Exhibition Grounds.',
           site: 'Capital Office (Active Guard + VMS) • Exhibition Grounds (Active Guard)',
-        },
-        {
-          title: 'In-House Software KVM (Multi-Screen Control)',
-          desc: 'Custom software KVM application built by our team to control multiple operator screens seamlessly using a single mouse.',
-          site: 'Command & Staff Project',
         },
       ],
     },
@@ -340,7 +335,7 @@ export const translations = {
         },
         {
           name: 'إدارة الأنظمة والبنية التحتية',
-          items: ['دعم فني 24/7', 'Windows Server & AD', 'HA & Failover Clustering', 'Active Guard & Visitor VMS', 'VMware vSphere & IIS', 'تطبيق KVM (تطوير القسم)'],
+          items: ['دعم فني 24/7', 'Windows Server & AD', 'HA & Failover Clustering', 'Active Guard & Visitor VMS', 'VMware vSphere & IIS', 'دعم الأنظمة والـ SLA'],
         },
       ],
       sysAdminBadge: 'دعم فني متواصل 24/7 لجميع المواقع',
@@ -372,11 +367,6 @@ export const translations = {
           title: 'تشغيل أنظمة Active Guard وإدارة الزوار (VMS)',
           desc: 'تشغيل وتكامل منظومة Active Guard ونظام إدارة الزوار (Visitor Management System) في مكتب العاصمة، وتشغيل Active Guard في أرض المعارض.',
           site: 'مكتب العاصمة (Active Guard + VMS) • أرض المعارض (Active Guard)',
-        },
-        {
-          title: 'تطبيق KVM برمجي للتحكم في الشاشات بماوس واحد',
-          desc: 'تطبيق KVM مطور داخل القسم يتيح التنقل والتحكم في عدة شاشات وأجهزة بماوس واحد بسلاسة ودقة عالية.',
-          site: 'مشروع القادة والأركان',
         },
       ],
     },
