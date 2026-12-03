@@ -10,6 +10,10 @@ export default defineConfig({
   server: {
     watch: {
       ignored: ['**/dist/**'],
+      awaitWriteFinish: {
+        stabilityThreshold: 500,
+        pollInterval: 100,
+      },
     },
   },
 });

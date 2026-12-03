@@ -2,16 +2,16 @@
 
 @layer base {
   :root {
-    --obsidian-void: #050807;
-    --obsidian-surface: #0b1210;
-    --glass-bg: rgba(8, 14, 12, 0.62);
-    --glass-bg-elevated: rgba(12, 21, 18, 0.78);
+    --obsidian-void: #040706;
+    --obsidian-surface: #0a110f;
+    --glass-bg: rgba(7, 13, 11, 0.84);
+    --glass-bg-elevated: rgba(11, 19, 16, 0.92);
     --emerald-deep: #064e3b;
     --emerald-glow: #10b981;
     --gold-sovereign: #d4af37;
     --gold-champagne: #f3d37a;
-    --text-primary: #f4f1eb;
-    --text-muted: #b0bab5;
+    --text-primary: #f6f4ef;
+    --text-muted: #b7c2bd;
   }
 
   html {
@@ -30,24 +30,23 @@
     background-color: var(--obsidian-void);
   }
 
-  /* Custom Gold/Emerald Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #050807;
+    background: #040706;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(212, 175, 55, 0.28);
+    background: rgba(212, 175, 55, 0.3);
     border-radius: 9999px;
-    border: 2px solid #050807;
+    border: 2px solid #040706;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(243, 211, 122, 0.5);
+    background: rgba(243, 211, 122, 0.55);
   }
 }
 
@@ -63,20 +62,20 @@
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* World-Class Frosted Obsidian Glass Surface (lets HQ background breathe while staying crisp) */
+/* Crisp High-Contrast Obsidian Glass Surface */
 .obsidian-glass {
   background: linear-gradient(
-    145deg,
-    rgba(8, 15, 13, 0.64) 0%,
-    rgba(5, 10, 8, 0.78) 100%
+    155deg,
+    rgba(9, 16, 14, 0.84) 0%,
+    rgba(5, 10, 8, 0.92) 100%
   );
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(212, 175, 55, 0.22);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(212, 175, 55, 0.24);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.11),
     inset 0 0 32px rgba(16, 185, 129, 0.04),
-    0 20px 55px -16px rgba(0, 0, 0, 0.8);
+    0 20px 55px -16px rgba(0, 0, 0, 0.85);
 }
 
 .obsidian-glass-hover {
@@ -89,37 +88,50 @@
 
 .obsidian-glass-hover:hover {
   transform: translateY(-4px);
-  border-color: rgba(243, 211, 122, 0.48);
+  border-color: rgba(243, 211, 122, 0.52);
   background: linear-gradient(
-    145deg,
-    rgba(13, 24, 20, 0.78) 0%,
-    rgba(7, 13, 11, 0.88) 100%
+    155deg,
+    rgba(12, 22, 19, 0.88) 0%,
+    rgba(6, 12, 10, 0.94) 100%
   );
   box-shadow:
-    inset 0 1px 0 0 rgba(243, 211, 122, 0.26),
-    inset 0 0 40px rgba(16, 185, 129, 0.08),
-    0 26px 65px -14px rgba(0, 0, 0, 0.9),
-    0 0 36px -12px rgba(212, 175, 55, 0.2);
+    inset 0 1px 0 0 rgba(243, 211, 122, 0.28),
+    inset 0 0 42px rgba(16, 185, 129, 0.08),
+    0 26px 65px -14px rgba(0, 0, 0, 0.92),
+    0 0 38px -12px rgba(212, 175, 55, 0.22);
 }
 
 .obsidian-nav-glass {
-  background: rgba(6, 11, 9, 0.68);
+  background: rgba(5, 10, 8, 0.78);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(212, 175, 55, 0.22);
+  border: 1px solid rgba(212, 175, 55, 0.24);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 12px 40px rgba(0, 0, 0, 0.65);
+    0 12px 40px rgba(0, 0, 0, 0.7);
 }
 
 .obsidian-nav-glass-scrolled {
-  background: rgba(5, 9, 8, 0.88);
+  background: rgba(4, 8, 7, 0.92);
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
-  border: 1px solid rgba(243, 211, 122, 0.34);
+  border: 1px solid rgba(243, 211, 122, 0.38);
   box-shadow:
-    inset 0 1px 0 rgba(243, 211, 122, 0.16),
-    0 16px 48px rgba(0, 0, 0, 0.82);
+    inset 0 1px 0 rgba(243, 211, 122, 0.18),
+    0 16px 48px rgba(0, 0, 0, 0.85);
+}
+
+/* Section Divider Line */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 185, 129, 0.35) 25%,
+    rgba(212, 175, 55, 0.45) 50%,
+    rgba(16, 185, 129, 0.35) 75%,
+    transparent 100%
+  );
 }
 
 /* Metallic Gold Text Gradient */
@@ -144,18 +156,18 @@
 /* Subtle architectural grid */
 .architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 @keyframes pulseGlow {
   0%, 100% {
-    opacity: 0.45;
+    opacity: 0.4;
     transform: scale(1);
   }
   50% {
-    opacity: 0.72;
+    opacity: 0.65;
     transform: scale(1.05);
   }
 }
