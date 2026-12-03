@@ -10,6 +10,7 @@ import {
   Globe2,
   LayoutGrid,
   ListFilter,
+  MapPin,
   Monitor,
   Search,
   ServerCog,
@@ -457,41 +458,54 @@ export default function App() {
             })}
           </div>
 
-          {/* System Administration, High Availability & Field Support */}
+          {/* System Administration, Operations & 24/7 Support */}
           {t.capabilities.sysAdminItems && (
-            <div className="obsidian-glass rounded-3xl p-6 sm:p-8 space-y-5 border border-[#10B981]/30">
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2.5">
-                  <ServerCog className="w-5 h-5 text-[#10B981]" />
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F3D37A]">
-                    {t.capabilities.sysAdminTitle}
-                  </h3>
+            <div className="obsidian-glass rounded-3xl p-6 sm:p-8 space-y-6 border border-[#10B981]/25">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div className="space-y-1.5 max-w-3xl">
+                  <div className="flex items-center gap-2.5">
+                    <ServerCog className="w-5 h-5 text-[#10B981]" />
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F3D37A]">
+                      {t.capabilities.sysAdminTitle}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-[#B0BAB5] leading-relaxed">
+                    {t.capabilities.sysAdminSubtitle}
+                  </p>
                 </div>
-                <p className="text-sm text-[#B0BAB5] leading-relaxed max-w-4xl">
-                  {t.capabilities.sysAdminSubtitle}
-                </p>
+
+                {t.capabilities.sysAdminBadge && (
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#064E3B]/45 border border-[#10B981]/35 text-[#34D399] whitespace-nowrap self-start shrink-0">
+                    <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+                    <span>{t.capabilities.sysAdminBadge}</span>
+                  </span>
+                )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {t.capabilities.sysAdminItems.map((item, idx) => (
                   <div
                     key={idx}
-                    className="rounded-2xl p-5 bg-[#050807]/70 border border-white/10 hover:border-[#D4AF37]/40 transition-colors space-y-2.5"
+                    className="rounded-2xl p-5 bg-[#050807]/60 border border-white/10 hover:border-[#D4AF37]/35 transition-colors flex flex-col justify-between gap-4"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-tech text-[11px] px-2.5 py-1 rounded-full bg-[#064E3B]/45 border border-[#10B981]/35 text-[#34D399]">
-                        {item.site}
-                      </span>
-                      <span className="font-mono-tech text-[11px] text-[#D4AF37]">
-                        0{idx + 1}
-                      </span>
+                    <div className="space-y-2">
+                      <div className="flex items-start gap-2.5">
+                        <span className="font-mono-tech text-[11px] text-[#D4AF37]/80 mt-1 shrink-0">
+                          0{idx + 1}
+                        </span>
+                        <h4 className="font-display text-sm sm:text-base font-semibold text-[#F4F1EB] leading-snug">
+                          {item.title}
+                        </h4>
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#B0BAB5] leading-relaxed">
+                        {item.desc}
+                      </p>
                     </div>
-                    <h4 className="font-display text-base sm:text-lg font-bold text-[#F4F1EB]">
-                      {item.title}
-                    </h4>
-                    <p className="text-sm text-[#B0BAB5] leading-relaxed">
-                      {item.desc}
-                    </p>
+
+                    <div className="pt-3 border-t border-white/8 flex items-center gap-1.5 text-xs font-normal text-[#94A39B]">
+                      <MapPin className="w-3.5 h-3.5 text-[#D4AF37]/75 shrink-0" />
+                      <span>{item.site}</span>
+                    </div>
                   </div>
                 ))}
               </div>
